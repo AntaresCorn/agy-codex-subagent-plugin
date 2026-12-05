@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "codex-subagent": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/server.mjs"
+      ],
+      "timeoutSeconds": 1800,
+      "env": {
+        "PLUGIN_ROOT": "${PLUGIN_ROOT}",
+        "PLUGIN_DATA": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "codex-subagent",
+  "displayName": "Codex Subagent",
+  "version": "2.1.0",
+  "description": "Async OpenAI Codex CLI subagent MCP server with push notifications via an Antigravity sidecar (no polling required).",
+  "author": {
+    "name": "AntaresCorn",
+    "url": "https://github.com/AntaresCorn"
+  },
+  "homepage": "https://github.com/AntaresCorn/agy-codex-subagent-plugin",
+  "repository": "https://github.com/AntaresCorn/agy-codex-subagent-plugin",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use codex to review the current repository architecture asynchronously and notify me when finished",
+    "Delegate a read-only code audit to codex in the background while we continue working",
+    "Inspect recent codex background jobs with codex_job_status"
+  ]
+}

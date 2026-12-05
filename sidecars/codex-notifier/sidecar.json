@@ -1,0 +1,9 @@
+{
+  "display_name": "Codex Notifier",
+  "description": "Pushes completion notifications from async codex-subagent MCP jobs back to the calling Antigravity conversation via agentapi.",
+  "command": "node",
+  "args": [
+    "notifier.mjs"
+  ],
+  "restart_policy": "always"
+}
