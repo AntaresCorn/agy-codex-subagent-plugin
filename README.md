@@ -16,8 +16,9 @@
   - 支持服务重启未完成事件自动恢复（`processing/` -> `outbox/`）及最多 5 次指数退避重试。
 - **完整的任务治理工具（Job Inspection & Cancellation）**
   - 提供 `codex_job_status`（按需拉取完整未截断输出或查看近期任务列表）与 `codex_job_cancel`（通过 `.cancel` 哨兵 + 进程树终止实现跨平台可靠取消）。
-- **内置行为约束规则（`rules/AGENTS.md`）**
-  - 插件启用后自动生效，引导主代理默认传递 `notify_conversation_id` 并禁止对后台任务循环轮询。
+- **双模型协作协议（`rules/AGENTS.md`）**
+  - Gemini 负责规划和验收，在宿主机处理网络或凭据操作。Codex 在沙箱内改代码、跑测试。Gemini 按任务难度分档设置 `reasoning_effort`，默认使用 `medium`。
+  - 任务首行写入 `[CODEX_ORCHESTRATOR=OFF]`，配合 Codex 全局规则避免嵌套委派，要求回报不超过 15 行。异步任务由 Sidecar 主动推送结果，全程零轮询。
 - **同步向后兼容（Sync Fallback）**
   - 传入 `async: false` 即可退回阻塞式同步执行；`mcp_config.json` 已预配 `timeoutSeconds: 1800` 并支持 `notifications/cancelled` 协议取消。
 - **跨平台零硬编码路径（Zero Hardcoded Paths）**
@@ -83,6 +84,31 @@ node scripts/install.mjs
 
 ---
 
+## 配套规则说明 / Rules & Codex Global Config
+
+1. **Antigravity 插件规则** [`rules/AGENTS.md`](rules/AGENTS.md) 在插件安装或重载时自动加载，指导 Gemini 如何派发任务、接收推送和核验结果。
+2. **Codex CLI 全局规则** [`examples/codex-AGENTS.md`](examples/codex-AGENTS.md) 是 `~/.codex/AGENTS.md` 的参考备份。它放在 `rules/` 之外，避免 Antigravity 将 Codex 的执行规则自动加载给 Gemini。
+
+启用这份全局规则后，Gemini 在任务首行写入 `[CODEX_ORCHESTRATOR=OFF]` 时，Codex 会停止向下委派，按调用方的 `Output Style` 精简回报。独立使用 Codex 时，默认允许子代理协作。
+
+在仓库根目录任选一组命令应用全局规则。命令会覆盖现有的 `~/.codex/AGENTS.md`，如有自定义规则，请先备份或手动合并。
+
+**Bash**
+
+```bash
+mkdir -p "$HOME/.codex"
+cp examples/codex-AGENTS.md "$HOME/.codex/AGENTS.md"
+```
+
+**PowerShell**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME/.codex" | Out-Null
+Copy-Item -LiteralPath ./examples/codex-AGENTS.md -Destination "$HOME/.codex/AGENTS.md"
+```
+
+---
+
 ## 工具与参数说明 / Tools Reference
 
 ### 工具列表
@@ -122,8 +148,10 @@ agy-codex-subagent-plugin/
 ├── LICENSE                          # MIT License
 ├── assets/
 │   └── logo.svg
+├── examples/
+│   └── codex-AGENTS.md              # Codex CLI 全局规则备份，按需复制到 ~/.codex/AGENTS.md
 ├── rules/
-│   └── AGENTS.md                    # 启用插件后常驻生效的异步/禁轮询规则
+│   └── AGENTS.md                    # Antigravity 自动加载的双模型协作协议（Gemini 规划、Codex 执行）
 ├── scripts/
 │   ├── codex-core.mjs               # 共享核心（CLI 探测、进程树终止、原子文件写入）
 │   ├── job-runner.mjs               # 独立 detached 后台任务执行器
