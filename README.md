@@ -106,7 +106,7 @@ node scripts/install.mjs
 | `notify_model` | `string` | — | 仅 `notify_mode: "user"` 时有效，可选模型别名（如 `flash`、`pro`、`flash_lite`） |
 | `sandbox` | `"read-only" \| "workspace-write" \| "danger-full-access"` | `"read-only"` | Shell 命令沙箱权限策略；需要 Codex 改文件时传 `workspace-write` |
 | `timeout_sec` | `number` | `600` | 单次任务执行超时（秒，范围 `10..3600`） |
-| `model` / `reasoning_effort` | `string` | — | 覆盖 `~/.codex/config.toml` 默认模型或推理强度（`low` / `medium` / `high` / `xhigh`） |
+| `model` / `reasoning_effort` | `string` | — | 覆盖 `~/.codex/config.toml` 默认模型或推理强度（`low` / `medium` / `high` / `xhigh` / `max` / `ultra` / `persistent`） |
 
 ---
 

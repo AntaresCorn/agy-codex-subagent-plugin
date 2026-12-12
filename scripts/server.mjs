@@ -59,6 +59,8 @@ const ASYNC_PROPERTIES = {
   }
 };
 
+const REASONING_EFFORT_ENUM = ["low", "medium", "high", "xhigh", "max", "ultra", "persistent"];
+
 const TOOLS = [
   {
     name: "codex",
@@ -91,7 +93,7 @@ const TOOLS = [
         },
         reasoning_effort: {
           type: "string",
-          enum: ["low", "medium", "high", "xhigh"],
+          enum: REASONING_EFFORT_ENUM,
           description:
             "Optional reasoning effort override (-c model_reasoning_effort=<value>)."
         },
@@ -149,7 +151,7 @@ const TOOLS = [
         },
         reasoning_effort: {
           type: "string",
-          enum: ["low", "medium", "high", "xhigh"],
+          enum: REASONING_EFFORT_ENUM,
           description:
             "Optional reasoning effort override (-c model_reasoning_effort=<value>)."
         },
@@ -213,7 +215,7 @@ const TOOLS = [
         },
         reasoning_effort: {
           type: "string",
-          enum: ["low", "medium", "high", "xhigh"],
+          enum: REASONING_EFFORT_ENUM,
           description:
             "Optional reasoning effort override (-c model_reasoning_effort=<value>)."
         },
